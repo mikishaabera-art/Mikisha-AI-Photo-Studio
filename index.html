@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mikisha AI Photo Studio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#080d1b;
+    color:white;
+}
+
+header{
+    padding:22px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#101a32;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:bold;
+    color:#8b9cff;
+}
+
+.hero{
+    text-align:center;
+    padding:65px 20px 35px;
+}
+
+.hero h1{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.hero h1 span{
+    color:#8b9cff;
+}
+
+.hero p{
+    color:#c2c8d8;
+    line-height:1.7;
+}
+
+.container{
+    max-width:850px;
+    margin:25px auto;
+    padding:25px;
+}
+
+.card{
+    background:#131e37;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:25px;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+.upload{
+    border:2px dashed #788cff;
+    padding:35px 15px;
+    text-align:center;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.upload input{
+    display:none;
+}
+
+.upload p{
+    margin-top:12px;
+    color:#c2c8d8;
+}
+
+#preview{
+    display:none;
+    width:100%;
+    max-height:350px;
+    object-fit:contain;
+    margin-top:20px;
+    border-radius:12px;
+}
+
+.styles{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.style{
+    padding:18px 10px;
+    background:#202e4c;
+    border:2px solid transparent;
+    border-radius:12px;
+    text-align:center;
+    cursor:pointer;
+}
+
+.style.active{
+    border-color:#8b9cff;
+    background:#293c69;
+}
+
+button{
+    width:100%;
+    padding:17px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#536dfe,#a05bff);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#aab3c8;
+    background:#101a32;
+}
+
+@media(max-width:500px){
+    .hero h1{font-size:29px;}
+    .container{padding:15px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">✨ MIKISHA AI</div>
+<div>PHOTO STUDIO</div>
+</header>
+
+<section class="hero">
+<h1>Create Your <span>AI Photo</span></h1>
+<p>
+Transform your photos into amazing designs.<br>
+የራስዎን ፎቶ በሚያምር ዲዛይን ይቀይሩ!
+</p>
+</section>
+
+<div class="container">
+
+<div class="card">
+<h2>📸 Upload Your Photo / ፎቶ ይጫኑ</h2>
+
+<label class="upload">
+<input type="file" id="photo" accept="image/*">
+<div style="font-size:40px">📷</div>
+<strong>Choose Your Photo</strong>
+<p>Tap here to upload your image</p>
+<p>ፎቶዎን እዚህ ይጫኑ</p>
+</label>
+
+<img id="preview">
+</div>
+
+<div class="card">
+<h2>🎨 Choose Your Style</h2>
+
+<div class="styles">
+
+<div class="style active" data-style="Professional">
+👔<br>Professional
+</div>
+
+<div class="style" data-style="Cinematic">
+🎬<br>Cinematic
+</div>
+
+<div class="style" data-style="Anime">
+🎭<br>Anime
+</div>
+
+<div class="style" data-style="Business">
+💼<br>Business
+</div>
+
+<div class="style" data-style="Luxury">
+💎<br>Luxury
+</div>
+
+<div class="style" data-style="Creative">
+✨<br>Creative
+</div>
+
+</div>
+
+<button onclick="generatePhoto()">
+✨ Generate AI Photo
+</button>
+
+<p id="message" style="text-align:center;margin-top:15px;color:#b9c7ff;"></p>
+
+</div>
+
+</div>
+
+<footer>
+<h3>MIKISHA AI PHOTO STUDIO</h3>
+<p>Created with ❤️ by Mikisha Web Design</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+
+let selectedStyle = "Professional";
+let uploadedPhoto = null;
+
+document.getElementById("photo").addEventListener("change",function(e){
+
+const file=e.target.files[0];
+
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+alert("Please upload an image.");
+return;
+}
+
+uploadedPhoto=file;
+
+const preview=document.getElementById("preview");
+
+preview.src=URL.createObjectURL(file);
+preview.style.display="block";
+
+});
+
+document.querySelectorAll(".style").forEach(item=>{
+
+item.addEventListener("click",function(){
+
+document.querySelectorAll(".style").forEach(s=>{
+s.classList.remove("active");
+});
+
+this.classList.add("active");
+
+selectedStyle=this.dataset.style;
+
+});
+
+});
+
+function generatePhoto(){
+
+if(!uploadedPhoto){
+alert("Please upload your photo first!");
+return;
+}
+
+document.getElementById("message").innerText=
+"Your photo is uploaded! Selected style: "+selectedStyle+
+". AI generation will be activated when the AI service is connected.";
+
+}
+
+</script>
+
+</body>
+</html>
